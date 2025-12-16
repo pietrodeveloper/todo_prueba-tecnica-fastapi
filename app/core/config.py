@@ -12,7 +12,7 @@ class DatabaseSettings(BaseSettings):
     POSTGRES_DB: str = Field(description="PostgreSQL database name")
     
     @property
-    def postgres_url(self) -> str:
+    def POSTGRES_URL(self) -> str:
         """Generate the database URL for SQLAlchemy"""
         return f"postgresql+asyncpg://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}@{self.POSTGRES_SERVER}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
     

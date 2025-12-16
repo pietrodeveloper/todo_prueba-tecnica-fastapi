@@ -1,11 +1,11 @@
 
 from datetime import datetime
 from enum import Enum
-from uuid import UUID, uuid4
 from typing import Optional
+from uuid import UUID, uuid4
 
 from pydantic import EmailStr
-from sqlmodel import SQLModel, Field
+from sqlmodel import Field, SQLModel
 
 
 class TaskStatus(str, Enum):
