@@ -1,6 +1,3 @@
-# ------------------------------------------
-# POST /api/users -> create new user
-# ------------------------------------------
 from fastapi import APIRouter, Depends, status
 from sqlmodel.ext.asyncio.session import AsyncSession
 
@@ -10,6 +7,9 @@ from app.services import user_service
 
 router = APIRouter(prefix="/users", tags=["users"])
 
+# ------------------------------------------
+# POST /api/users -> create new user
+# ------------------------------------------
 @router.post(
     "/",
     response_model=UserRead,
