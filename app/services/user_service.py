@@ -1,10 +1,12 @@
 
 from typing import Optional
+
+from sqlmodel import select
+from sqlmodel.ext.asyncio.session import AsyncSession
+
 from app.core.security import hash_password, verify_password
 from app.database.models import User
 from app.schemas.user import UserCreate
-from sqlmodel.ext.asyncio.session import AsyncSession
-from sqlmodel import select
 
 
 async def create_user(

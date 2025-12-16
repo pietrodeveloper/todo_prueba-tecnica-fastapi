@@ -1,11 +1,13 @@
 
-from app.core.config import database_settings
-from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
-from sqlmodel.ext.asyncio.session import AsyncSession
 from typing import AsyncGenerator
 
+from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlmodel.ext.asyncio.session import AsyncSession
+
+from app.core.config import database_settings
+
 engine = create_async_engine(
-    url=database_settings.postgres_url,
+    url=database_settings.POSTGRES_URL,
     echo=True,
 )
 

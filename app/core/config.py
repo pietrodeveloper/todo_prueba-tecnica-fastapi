@@ -2,7 +2,8 @@ from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _base_config = SettingsConfigDict (
-    env_file = ".env"
+    env_file = ".env",
+    extra = "ignore",
 )
 
 class DatabaseSettings(BaseSettings):
