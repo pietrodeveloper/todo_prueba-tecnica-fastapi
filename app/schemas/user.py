@@ -11,4 +11,4 @@ class UserCreate(UserBase):
 
 class UserRead(UserBase):
     id: UUID
-    
+
