@@ -1,0 +1,13 @@
+# Environments
+.venv
+.env
+
+# mypy
+.mypy_cache/
+__pycache__/
+
+### vscode ###
+.vscode/*
+
+# OS files
+.DS_Store
