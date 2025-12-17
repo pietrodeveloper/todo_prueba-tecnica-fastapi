@@ -4,11 +4,13 @@ from uuid import UUID
 
 from pydantic import BaseModel
 
+from app.database.models import TaskStatus
+
 
 class TaskBase(BaseModel):
     title: str
     description: str
-    status: str
+    status: TaskStatus
 
 class TaskCreate(TaskBase):
     pass
