@@ -1,0 +1,22 @@
+
+from uuid import UUID
+from pydantic import BaseModel
+
+
+class TaskBase(BaseModel):
+    title: str
+    description: str
+    status: str
+
+class TaskCreate(TaskBase):
+    pass
+
+class TaskRead(TaskBase):
+    id: str
+    created_at: str
+    id_user: UUID
+
+class TaskUpdate(BaseModel):
+    title: str | None = None
+    description: str | None = None
+    status: str | None = None

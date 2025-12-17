@@ -20,7 +20,8 @@ class Task(SQLModel, table=True):
     title: str = Field(max_length=200)
     description: Optional[str] = Field(default=None, max_length=1000)
     status: TaskStatus = Field(default=TaskStatus.PENDING)
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=datetime.now)
+    id_user: UUID = Field(foreign_key="user.id")
 
 class User(SQLModel, table=True):
     __tablename__ = "user"
