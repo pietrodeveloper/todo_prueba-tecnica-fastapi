@@ -23,4 +23,4 @@ class TaskRead(TaskBase):
 class TaskUpdate(BaseModel):
     title: str | None = None
     description: str | None = None
-    status: str | None = None
+    status: TaskStatus | None = None
