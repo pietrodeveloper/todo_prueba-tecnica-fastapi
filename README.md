@@ -61,19 +61,54 @@ Separación clara entre:
 
 ## ⚙️ Variables de entorno
 
-El proyecto utiliza un archivo `.env` para la configuración:
+El proyecto requiere **3 archivos de configuración** (no incluidos en el repositorio por seguridad):
 
-```env
+### Para Docker: Crear `.env.docker`
+
+```bash
+# Crear el archivo
+cat > .env.docker << EOF
 POSTGRES_SERVER=postgres
 POSTGRES_PORT=5432
-POSTGRES_USER=postgres
-POSTGRES_PASSWORD=postgres
+POSTGRES_USER=todo_user
+POSTGRES_PASSWORD=mi_password_seguro
 POSTGRES_DB=todo_db
 
-JWT_SECRET_KEY=super-secret-key
+JWT_SECRET_KEY=tu-clave-jwt-super-secreta-de-al-menos-32-caracteres
 JWT_ALGORITHM=HS256
-ACCESS_TOKEN_EXPIRE_MINUTES=30
+ACCESS_TOKEN_EXPIRE_MINUTES=60
+EOF
 ```
+
+### Para desarrollo local: Crear `.env`
+
+```bash
+# Crear el archivo
+cat > .env << EOF
+POSTGRES_SERVER=localhost
+POSTGRES_PORT=5432
+POSTGRES_USER=tu_usuario_pg
+POSTGRES_PASSWORD=tu_password_pg
+POSTGRES_DB=todo_db
+
+JWT_SECRET_KEY=tu-clave-jwt-super-secreta-de-al-menos-32-caracteres
+JWT_ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=60
+EOF
+```
+
+> **Importante:** Reemplaza `tu_usuario_pg`, `tu_password_pg` y la JWT_SECRET_KEY con tus valores reales.
+
+### Para testing: Crear `.env.test`
+
+```bash
+# Crear el archivo
+cat > .env.test << EOF
+TEST_DATABASE_URL=postgresql+asyncpg://tu_usuario:tu_password@localhost:5433/todo_db_test
+EOF
+```
+
+> **Nota:** Los tests usan una base de datos separada en el puerto 5433. Ajusta las credenciales según tu configuración.
 
 ---
 
@@ -81,22 +116,29 @@ ACCESS_TOKEN_EXPIRE_MINUTES=30
 
 ### Opción 1: Con Docker (Recomendado)
 
-Para levantar la aplicación con Docker y PostgreSQL:
-
 ```bash
 # Clonar el repositorio
 git clone <repository-url>
 cd todo_prueba-tecnica-fastapi
 
-# Crear archivo de variables de entorno para Docker
-cp .env.example .env.docker
-# Editar .env.docker con la configuración deseada (opcional)
+# Crear archivo de configuración para Docker (ver sección anterior)
+cat > .env.docker << EOF
+POSTGRES_SERVER=postgres
+POSTGRES_PORT=5432
+POSTGRES_USER=todo_user
+POSTGRES_PASSWORD=mi_password_seguro
+POSTGRES_DB=todo_db
+
+JWT_SECRET_KEY=tu-clave-jwt-super-secreta-de-al-menos-32-caracteres
+JWT_ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=60
+EOF
 
 # Ejecutar con docker-compose
 docker-compose up --build
 ```
 
-La aplicación estará disponible en: http://localhost:8000
+**¡Listo!** La aplicación estará disponible en: http://localhost:8000
 
 ### Opción 2: Desarrollo local
 
@@ -116,9 +158,18 @@ poetry install
 # Activar el entorno virtual
 poetry shell
 
-# Crear archivo .env con configuración local
-cp .env.example .env
-# Editar .env con la configuración de PostgreSQL local
+# Crear archivo .env para desarrollo local (ver sección Variables de entorno)
+cat > .env << EOF
+POSTGRES_SERVER=localhost
+POSTGRES_PORT=5432
+POSTGRES_USER=tu_usuario_pg
+POSTGRES_PASSWORD=tu_password_pg
+POSTGRES_DB=todo_db
+
+JWT_SECRET_KEY=tu-clave-jwt-super-secreta-de-al-menos-32-caracteres
+JWT_ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=60
+EOF
 
 # Ejecutar migraciones
 alembic upgrade head
@@ -126,6 +177,8 @@ alembic upgrade head
 # Ejecutar la aplicación
 uvicorn app.main:app --reload
 ```
+
+> **Importante:** Reemplaza `tu_usuario_pg`, `tu_password_pg` y `tu-clave-jwt-super-secreta...` con tus valores reales.
 
 ---
 
@@ -221,6 +274,11 @@ curl -X DELETE "http://localhost:8000/api/tasks/<TASK_ID>" \
 El proyecto incluye una suite completa de tests unitarios e integración:
 
 ```bash
+# Configurar entorno de testing (solo la primera vez)
+cat > .env.test << EOF
+TEST_DATABASE_URL=postgresql+asyncpg://tu_usuario:tu_password@localhost:5433/todo_db_test
+EOF
+
 # Ejecutar todos los tests
 pytest
 
@@ -236,6 +294,7 @@ pytest app/tests/test_task_service.py -v
 - **Services**: Lógica de negocio (CRUD de tareas y usuarios)
 - **Routers**: Endpoints HTTP y autenticación
 - **Integration**: Tests de smoke y salud general
+> **Nota:** Los tests usan una base de datos PostgreSQL separada (puerto 5433) para no interferir con el desarrollo.
 
 ---
 
