@@ -1,0 +1,31 @@
+[project]
+name = "todo-prueba-tecnica-fastapi"
+version = "0.1.0"
+description = "Prueba Tecnica FastAPI"
+authors = [
+    {name = "Pietro Minaya"}
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi (>=0.124.4,<0.125.0)",
+    "uvicorn (>=0.38.0,<0.39.0)",
+    "sqlmodel (>=0.0.27,<0.0.28)",
+    "asyncpg (>=0.31.0,<0.32.0)",
+    "psycopg (>=3.3.2,<4.0.0)",
+    "pyjwt (>=2.10.1,<3.0.0)",
+    "bcrypt (>=5.0.0,<6.0.0)",
+    "python-dotenv (>=1.2.1,<2.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.0.2,<10.0.0)",
+    "pytest-asyncio (>=1.3.0,<2.0.0)",
+    "httpx (>=0.28.1,<0.29.0)"
+]
