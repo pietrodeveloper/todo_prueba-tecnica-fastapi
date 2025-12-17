@@ -1,11 +1,13 @@
 
 from typing import List, Optional
 from uuid import UUID
+
+from sqlmodel import select
+from sqlmodel.ext.asyncio.session import AsyncSession
+
 from app.database.models import Task, TaskStatus, User
 from app.schemas.task import TaskCreate, TaskUpdate
 
-from sqlmodel.ext.asyncio.session import AsyncSession
-from sqlmodel import select
 
 # -----------------------
 # Create

@@ -1,16 +1,15 @@
 
 from uuid import UUID
-from fastapi import Depends, HTTPException, status
-from fastapi.security import OAuth2PasswordBearer
 
 import jwt
-from sqlalchemy.ext.asyncio import AsyncSession
+from fastapi import Depends, HTTPException, status
+from fastapi.security import OAuth2PasswordBearer
 from sqlmodel import select
+from sqlmodel.ext.asyncio.session import AsyncSession
 
 from app.core.security import decode_access_token
 from app.database.models import User
 from app.database.session import get_session
-
 
 # OAuth2 scheme for token-based authentication
 # This endpoint must match where you expose your token endpoint

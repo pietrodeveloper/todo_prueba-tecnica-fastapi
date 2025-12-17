@@ -1,4 +1,5 @@
 
+from datetime import datetime
 from uuid import UUID
 
 from pydantic import BaseModel
@@ -14,7 +15,7 @@ class TaskCreate(TaskBase):
 
 class TaskRead(TaskBase):
     id: UUID
-    created_at: str
+    created_at: datetime
     id_user: UUID
 
 class TaskUpdate(BaseModel):
